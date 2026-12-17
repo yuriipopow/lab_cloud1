@@ -6,13 +6,13 @@
 //
 // Фази: наростання 0→N за RAMP_UP, стале навантаження N протягом STEADY, спад N→0 за RAMP_DOWN.
 // Запуск:  ./loadtest/run.sh http://<alb-dns>  [VUS]
+import { check, group, sleep } from 'k6';
 import http from 'k6/http';
-import { check, sleep, group } from 'k6';
 import { Counter, Trend } from 'k6/metrics';
 
 const BASE_URL = (__ENV.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 const VUS = parseInt(__ENV.VUS || '100', 10); // N підібрано: при 100 CPU ~82 %, спрацьовує масштабування
-const THINK = parseFloat(__ENV.THINK || '0.3'); // пауза між запитами, с
+const THINK = parseFloat(__ENV.THINK || '0.2'); // пауза між запитами, с
 
 export const options = {
   scenarios: {
@@ -20,8 +20,8 @@ export const options = {
       executor: 'ramping-vus',
       startVUs: 0,
       stages: [
-        { duration: __ENV.RAMP_UP || '3m', target: VUS },   // наростання
-        { duration: __ENV.STEADY || '5m', target: VUS },    // стале навантаження
+        { duration: __ENV.RAMP_UP || '2m', target: VUS },   // наростання
+        { duration: __ENV.STEADY || '6m', target: VUS },    // стале навантаження
         { duration: __ENV.RAMP_DOWN || '2m', target: 0 },   // спад
       ],
       gracefulRampDown: '10s',

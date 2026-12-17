@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+terraform/.terraform/
+terraform/.build/
+terraform/*.tfvars
+*.tfstate
+*.tfstate.*
+*.tfplan
+# Особиста шпаргалка до захисту
+DEFENSE.md

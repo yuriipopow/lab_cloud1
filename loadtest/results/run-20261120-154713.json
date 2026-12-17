@@ -1,0 +1,13 @@
+{
+  "base_url": "http://lab-cloud-alb-847085021.eu-north-1.elb.amazonaws.com",
+  "vus": 300,
+  "requests": 431689,
+  "rps": 716.7,
+  "error_rate_pct": 0,
+  "p50_ms": 94.6,
+  "p95_ms": 417.4,
+  "p99_ms": 645,
+  "max_ms": 2423.7,
+  "iterations": 35974,
+  "cache_hit_ratio_pct": 99.9
+}

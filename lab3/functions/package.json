@@ -1,0 +1,27 @@
+{
+  "name": "lab3-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lambda-функції конвеєра телеметрії",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/unit/*.test.js",
+    "test:e2e": "node --test test/e2e/*.test.js",
+    "local": "node local/gateway.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1192.0",
+    "@aws-sdk/client-s3": "^3.1192.0",
+    "@aws-sdk/lib-dynamodb": "^3.1192.0",
+    "@aws-sdk/s3-request-presigner": "^3.1192.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-sqs": "^3.1192.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2"
+  }
+}

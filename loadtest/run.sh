@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 BASE_URL="${1:-$(terraform -chdir=terraform output -raw alb_dns_name)}"
-VUS="${2:-${VUS:-100}}"
+VUS="${2:-${VUS:-300}}"
 LABEL="${LABEL:-run-$(date +%Y%m%d-%H%M%S)}"
 
 mkdir -p loadtest/results

@@ -1,5 +1,7 @@
 # Cloud Lab API — лабораторні роботи 1–2 (AWS)
 
+> Лабораторна робота 3 (serverless-конвеєр для IoT-датчиків) — в окремому каталозі [`lab3/`](lab3/README.md).
+
 REST API нотаток на Node.js 22 + Express з PostgreSQL, автентифікацією JWT і документацією Swagger. Працює в AWS (`eu-north-1`) на ECS Fargate за Application Load Balancer. База — RDS PostgreSQL у приватних підмережах, кеш і ключі ідемпотентності — Redis. Запис іде асинхронно через чергу SQS і окремий сервіс-обробник. Уся інфраструктура описана в Terraform.
 
 ## Публічна адреса

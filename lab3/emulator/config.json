@@ -1,0 +1,38 @@
+{
+  "duration_seconds": 300,
+  "stats_interval_seconds": 5,
+  "request_timeout_ms": 5000,
+  "max_retries": 2,
+  "max_in_flight": 50,
+  "anomaly_rate": 0.001,
+  "sensors": [
+    {
+      "id": "temp-01",
+      "type": "temperature",
+      "interval_ms": 50,
+      "unit": "F",
+      "location": { "lat": 50.4501, "lon": 30.5234 }
+    },
+    {
+      "id": "hum-01",
+      "type": "humidity",
+      "interval_ms": 100,
+      "unit": "%",
+      "location": { "lat": 49.8397, "lon": 24.0297 }
+    },
+    {
+      "id": "light-01",
+      "type": "light",
+      "interval_ms": 20,
+      "unit": "lx",
+      "location": { "lat": 46.4825, "lon": 30.7233 }
+    },
+    {
+      "id": "cam-01",
+      "type": "camera",
+      "interval_ms": 15000,
+      "unit": "byte",
+      "location": { "lat": 50.4547, "lon": 30.5238 }
+    }
+  ]
+}

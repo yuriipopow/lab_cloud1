@@ -1,0 +1,38 @@
+# Локальні замінники сервісів AWS для перевірки функцій без хмари (functions/local/gateway.js).
+# Облікові дані вигадані й діють лише в цих контейнерах; порти відкриті тільки для localhost.
+name: lab3-local
+
+services:
+  postgres: # замість RDS
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: telemetry
+      POSTGRES_USER: lab3
+      POSTGRES_PASSWORD: lab3
+    ports: ["127.0.0.1:15432:5432"]
+
+  elasticmq: # замість SQS
+    image: softwaremill/elasticmq-native:1.7.1
+    ports: ["127.0.0.1:19324:9324"]
+
+  dynamodb: # замість DynamoDB
+    image: amazon/dynamodb-local:2.6.1
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+    ports: ["127.0.0.1:18000:8000"]
+
+  seaweedfs: # замість S3; перевіряє підписи URL так само, як S3
+    image: chrislusf/seaweedfs:4.30
+    command: ["server", "-s3", "-s3.config=/etc/seaweedfs/s3.json", "-dir=/data"]
+    configs:
+      - source: s3_users
+        target: /etc/seaweedfs/s3.json
+    ports: ["127.0.0.1:19000:8333"]
+
+configs:
+  s3_users:
+    content: |
+      {"identities": [{
+        "name": "local",
+        "credentials": [{"accessKey": "localadmin", "secretKey": "localadmin"}],
+        "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+      }]}
